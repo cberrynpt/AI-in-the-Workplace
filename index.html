@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPT Workshop Resources: Digital Productivity and AI in the Workplace." />
+  <title>NPT - Workshop Resources</title>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f5fb;
+      --text: #15202b;
+      --muted: #5f6b7a;
+      --border: #dbe3ee;
+      --primary: #005eb8;
+      --primary-dark: #004b93;
+      --primary-soft: #e6f0fb;
+      --accent: #00a3a1;
+      --accent-soft: #e5f7f7;
+      --warning-soft: #fff4d8;
+      --shadow: 0 14px 40px rgba(21, 32, 43, 0.10);
+      --shadow-soft: 0 8px 22px rgba(21, 32, 43, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(0, 94, 184, 0.14), transparent 34rem),
+        radial-gradient(circle at top right, rgba(0, 163, 161, 0.14), transparent 30rem),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 12px;
+      z-index: 20;
+      background: #fff;
+      color: var(--text);
+      border: 2px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    header {
+      padding: 2rem 1rem 1rem;
+    }
+
+    .shell {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: var(--shadow-soft);
+      font-weight: 900;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(219, 227, 238, 0.9);
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(135deg, rgba(0, 94, 184, 0.95), rgba(0, 75, 147, 0.94) 50%, rgba(0, 163, 161, 0.92)),
+        var(--primary);
+      color: #fff;
+      padding: clamp(2rem, 6vw, 5rem);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -70px -120px auto;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 780px;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0 0 1rem;
+      padding: 0.4rem 0.7rem;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.45rem, 8vw, 5.75rem);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0.75rem 0 0;
+      color: rgba(255,255,255,0.9);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+    }
+
+    main {
+      padding: 1rem 1rem 4rem;
+    }
+
+    section {
+      margin-top: 2rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .section-heading p {
+      max-width: 620px;
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(219, 227, 238, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .activity-card {
+      display: grid;
+      grid-template-columns: 1.4fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.25rem;
+      background:
+        linear-gradient(135deg, var(--warning-soft), #fff),
+        var(--surface);
+    }
+
+    .activity-card h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 850;
+      color: #8a5a00;
+      margin-bottom: 0.55rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 850;
+      cursor: pointer;
+      box-shadow: 0 10px 18px rgba(0, 94, 184, 0.24);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      outline: none;
+      box-shadow: 0 14px 22px rgba(0, 94, 184, 0.28);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .library {
+      padding: clamp(1rem, 3vw, 1.5rem);
+    }
+
+    .library-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1rem 0 0;
+    }
+
+    .stat {
+      padding: 0.65rem 0.8rem;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      font-weight: 850;
+      color: var(--primary-dark);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.25rem 0;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      padding: 0.58rem 0.85rem;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .prompt-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+    }
+
+    .prompt-card[data-category="concept"] {
+      background: linear-gradient(180deg, var(--accent-soft), #fff 58%);
+    }
+
+    .prompt-card h3 {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .number {
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .application {
+      color: var(--muted);
+      margin: 0 0 0.8rem;
+    }
+
+    .prompt-box {
+      margin-top: auto;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px dashed #c9d5e4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92rem;
+      color: #263544;
+      white-space: pre-wrap;
+    }
+
+    .note {
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .copy-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.8rem;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 0.5rem 0.75rem;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      padding: 1.05rem;
+    }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 1.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .info-card ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .download-card {
+      padding: 1.2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .download-card:hover,
+    .download-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .footer-card {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #101828;
+      color: #fff;
+    }
+
+    .footer-card p {
+      margin: 0.25rem 0 0;
+      color: rgba(255,255,255,0.72);
+    }
+
+    @media (max-width: 850px) {
+      .topbar,
+      .library-top,
+      .section-heading,
+      .activity-card,
+      .footer-card {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .activity-card {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      .prompt-grid,
+      .info-grid,
+      .downloads {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      nav,
+      .btn,
+      .copy-row,
+      .tabs {
+        display: none !important;
+      }
+
+      .card,
+      .hero {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="shell">
+      <div class="topbar" aria-label="Site header">
+        <div class="brand" aria-label="NPT Workshop Resources">
+          <div class="brand-mark">NPT</div>
+          <span>NPT Workshop Resources</span>
+        </div>
+
+        <nav aria-label="Page navigation">
+          <a href="#activity">Activity</a>
+          <a href="#prompts">Prompt Library</a>
+          <a href="#responsible-ai">Responsible AI</a>
+          <a href="#take-it-home">Take it Home</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Workshop Resources</p>
+          <h1>NPT Workshop</h1>
+          <p>Digital Productivity &amp; AI in the Workplace</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="shell">
+      <section id="activity" class="card activity-card" aria-labelledby="activity-title">
+        <div>
+          <div class="meta">Workshop Activity · 5 min</div>
+          <h2 id="activity-title">AI Discovery Sprint</h2>
+          <p>Find your next AI experiment. Ask: <strong>could this be useful?</strong></p>
+        </div>
+        https://wmgmm.github.io/sprint/
+      </section>
+
+      <section id="prompts" aria-labelledby="prompts-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" style="background: var(--primary-soft); color: var(--primary-dark); border-color: var(--border);">Copilot Prompt Library</p>
+            <h2 id="prompts-title">Copilot Exercises, Workplace Prompts &amp; Reference</h2>
+            <p>Use these examples to practise clear prompting, safe experimentation and practical use of Microsoft 365 Copilot.</p>
+          </div>
+          <a class="btn secondary" href="https://m365copilot.com/" target="_blank" rel="noopener noreferrer">Open Copilot ↗</a>
+        </div>
+
+        <div class="card library">
+          <div class="library-top">
+            <div>
+              <strong>Tip:</strong> click <strong>New Chat</strong> in Copilot between tasks.
+              <div class="stats" aria-label="Prompt library summary">
+                <span class="stat">Copilot Exercises 11</span>
+                <span class="stat">Workplace Prompts 13</span>
+                <span class="stat">Concepts &amp; Reference 8</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Filter prompt cards">
+            <button class="tab active" type="button" data-filter="all">All</button>
+            <button class="tab" type="button" data-filter="exercise">Exercises</button>
+            <button class="tab" type="button" data-filter="workplace">Workplace Prompts</button>
+            <button class="tab" type="button" data-filter="concept">Concepts &amp; Reference</button>
+          </div>
+
+          <div class="prompt-grid" id="promptGrid">
+            <article class="prompt-card" data-category="exercise">
+              <h3><span class="number">01</span> Explain it like I am 5</h3>
+              <p class="application"><strong>Application:</strong> Quickly understand complex topics or uploaded documents.</p>
+              <div class="prompt-box">Explain [TOPIC] to me like I am 5 (ELI5).</div>
+              <p class="note">Replace [TOPIC] with a topic, policy, report or uploaded file.</p>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="exercise">
+              <h3><span class="number">02</span> Roleplay for Difficult Conversations</h3>
+              <p class="application"><strong>Application:</strong> Practise for meetings, coaching conversations or challenging stakeholder discussions.</p>
+              <div class="prompt-box">Roleplay as [PERSONA]. I am preparing for [SCENARIO]. Stay in character, ask realistic questions, and wait for my replies.</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="workplace">
+              <h3><span class="number">03</span> Devil’s Advocate</h3>
+              <p class="application"><strong>Application:</strong> Stress-test a proposal, decision or plan before finalising it.</p>
+              <div class="prompt-box">Act as a constructive devil’s advocate. Identify weaknesses, blind spots and risks, then suggest practical improvements. My scenario is: [SCENARIO].</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="workplace">
+              <h3><span class="number">04</span> Professional Persona</h3>
+              <p class="application"><strong>Application:</strong> Tailor communication style for different audiences.</p>
+              <div class="prompt-box">You are writing for [AUDIENCE]. Rewrite the message below using a [TONE] tone, keeping it clear, concise and appropriate for the audience: [MESSAGE].</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="exercise">
+              <h3><span class="number">05</span> Format &amp; Structure</h3>
+              <p class="application"><strong>Application:</strong> Ask Copilot to return the output in the exact structure you need.</p>
+              <div class="prompt-box">Create the following outputs from the information provided: 1. A short summary. 2. A table of key points. 3. A list of recommended next steps.</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="workplace">
+              <h3><span class="number">06</span> Self-Evaluation</h3>
+              <p class="application"><strong>Application:</strong> Ask Copilot to critique and improve its own response before you review it.</p>
+              <div class="prompt-box">Review your previous response. Score it against clarity, accuracy, completeness and usefulness. Then provide an improved version.</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="exercise">
+              <h3><span class="number">07</span> Prompt Chaining</h3>
+              <p class="application"><strong>Application:</strong> Combine task, role, tone, constraints and format in one request.</p>
+              <div class="prompt-box">Task: [TASK]. Role: [ROLE]. Tone: [TONE]. Constraints: [CONSTRAINTS]. Format: [FORMAT]. Context: [CONTEXT].</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="concept">
+              <h3><span class="number">08</span> Build Your First Agent</h3>
+              <p class="application"><strong>The idea:</strong> Create an agent that explains uploaded documents in plain English, suitable for policy, reports and guidance notes.</p>
+              <div class="prompt-box">Create an agent that explains any uploaded document in plain English. Ask clarifying questions if information is missing.</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="concept">
+              <h3><span class="number">09</span> Build a New Agent</h3>
+              <p class="application"><strong>New Agent Task:</strong> Design an agent for a specific repeatable workflow.</p>
+              <div class="prompt-box">Help me design an agent for [WORKFLOW]. Include purpose, instructions, required inputs, outputs, guardrails and example prompts.</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="concept">
+              <h3><span class="number">10</span> Copilot Memory</h3>
+              <p class="application"><strong>Set it once, use it everywhere:</strong> Use memory to save preferences that apply across future conversations.</p>
+              <div class="prompt-box">Remember and save to memory that I prefer British English, UK sources and clear acknowledgement of uncertainty.</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+
+            <article class="prompt-card" data-category="concept">
+              <h3><span class="number">11</span> Reuse Your Chat History</h3>
+              <p class="application"><strong>Your past chats are a resource:</strong> Ask Copilot to identify repeated tasks, habits or reusable prompts.</p>
+              <div class="prompt-box">Search my chat history from the last three months. Identify three tasks I repeat and create a reusable prompt/template for each.</div>
+              <div class="copy-row"><button class="copy-btn" type="button">Copy Prompt</button></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="responsible-ai" aria-labelledby="responsible-ai-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" style="background: var(--accent-soft); color: #006c6b; border-color: var(--border);">Before you go</p>
+            <h2 id="responsible-ai-title">Responsible AI &amp; Your AI Road Map</h2>
+            <p>Use AI thoughtfully, transparently and in line with organisational policies.</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="card info-card">
+            <div class="icon">🤝</div>
+            <h3>Human-Centric</h3>
+            <ul>
+              <li>Augment, don’t replace.</li>
+              <li>Protect critical skills.</li>
+              <li>Target repetitive tasks first.</li>
+            </ul>
+          </article>
+
+          <article class="card info-card">
+            <div class="icon">✅</div>
+            <h3>Practical Checks</h3>
+            <ul>
+              <li>Always double-check the output.</li>
+              <li>Be transparent: “I used AI for this.”</li>
+              <li>Use IT-approved tools only.</li>
+            </ul>
+          </article>
+
+          <article class="card info-card">
+            <div class="icon">⚖️</div>
+            <h3>Responsibility</h3>
+            <ul>
+              <li>Watch for bias and hallucinations.</li>
+              <li>You own the result, not the AI.</li>
+              <li>Use AI in line with your values.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="community-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="community-title">The AI Community Approach</h2>
+            <p>No one knows everything about AI. Shared learning helps people build confidence safely.</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="card info-card">
+            <div class="icon">🧠</div>
+            <h3>Mindset</h3>
+            <p>Be curious. Ask: “Could this be useful?”</p>
+          </article>
+          <article class="card info-card">
+            <div class="icon">💬</div>
+            <h3>Conversations</h3>
+            <p>Share learning, wins, blockers and fails openly.</p>
+          </article>
+          <article class="card info-card">
+            <div class="icon">🧪</div>
+            <h3>Experiments</h3>
+            <p>Learn by doing. Start small, evaluate, then scale.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="take-it-home" aria-labelledby="take-it-home-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" style="background: var(--primary-soft); color: var(--primary-dark); border-color: var(--border);">Take it Home</p>
+            <h2 id="take-it-home-title">Bring AI in the Workplace to your team</h2>
+            <p>Two ways to share what you have learnt today.</p>
+          </div>
+        </div>
+
+        <div class="downloads">
+          <a class="card download-card" href="assets/workshop-flyer.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="icon">📄</div>
+            <div>
+              <h3>Workshop Flyer</h3>
+              <p>Share with your manager. A one-pager covering what the session includes and how to book.</p>
+              <strong>Open PDF ↗</strong>
+            </div>
+          </a>
+
+          <a class="card download-card" href="assets/train-the-trainer.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="icon">🎓</div>
+            <div>
+              <h3>Train the Trainer</h3>
+              <p>Equip internal champions to deliver AI learning confidently and consistently.</p>
+              <strong>Open PDF ↗</strong>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="card footer-card" aria-label="Closing section">
+        <div>
+          <h2>Questions?</h2>
+          <p>Use this page as a workshop companion, prompt library and follow-up resource.</p>
+        </div>
+        <a class="btn" href="mailto:your.email@npt.gov.uk">Contact NPT</a>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.prompt-card');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach((item) => item.classList.remove('active'));
+        tab.classList.add('active');
+
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const card = button.closest('.prompt-card');
+        const prompt = card.querySelector('.prompt-box').innerText.trim();
+
+        try {
+          await navigator.clipboard.writeText(prompt);
+          const previous = button.textContent;
+          button.textContent = 'Copied';
+          setTimeout(() => {
+            button.textContent = previous;
+          }, 1500);
+        } catch (error) {
+          button.textContent = 'Select text to copy';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
